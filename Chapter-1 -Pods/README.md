@@ -30,3 +30,17 @@ kubectl exec student-portal --printenv | grep -E "INSTITUTE_NAME|COURSE_TRCK|BAT
 ```
 # Output
 ![](./task2op.png)
+
+# Task 3 – Live Webpage Customization & Port Forwarding
+Without deleting or recreating student-portal, update its default Nginx webpage to return "Welcome to Student Portal - Kubernetes Track", forward local port 9091 to port 80, and prove http://localhost:9091 returns the custom message.
+# Commands
+```
+# Execute command in specific container using -c 
+kubectl exec student-portal -- sh -c 'echo "Welcome to Student Portal - Kubernetes Track" > /usr/share/nginx/html/index.html'
+#Port forwarding 
+kubectl port-forward pod/student-portal 9091:80 &
+#chechk local host terminal using curl command
+curl http://localhost:9091
+```
+# Output
+![](./task3op.png)
