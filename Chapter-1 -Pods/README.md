@@ -37,9 +37,9 @@ Without deleting or recreating student-portal, update its default Nginx webpage 
 ```
 # Execute command in specific container using -c 
 kubectl exec student-portal -- sh -c 'echo "Welcome to Student Portal - Kubernetes Track" > /usr/share/nginx/html/index.html'
-#Port forwarding 
+# Port forwarding 
 kubectl port-forward pod/student-portal 9091:80 &
-#chechk local host terminal using curl command
+# chechk local host terminal using curl command
 curl http://localhost:9091
 ```
 # Output
@@ -57,3 +57,26 @@ kubectl get pods
 ```
 # Output
 ![](./task4op.png)
+
+# Task 5 – Multi-Container Pod with Shared Volume
+Write a YAML manifest named monitor-pod.yaml that creates a single Pod named app-with-agent containing two containers 
+(main-app and log-reader) sharing an emptyDir volume. Verify 2/2 Ready status, generate at least 3 HTTP requests to main-app,
+and read the access logs from log-reader.
+# create monitor-pod.yaml file.
+vi monitor-pod.yaml
+[view monitor-pod.yaml](./monitor-pod.yaml)
+# Commands
+```
+# Create a pod using yaml file.
+kubectl apply -f monitor-pod.yaml
+# Check Pod running status with ip and node details.
+kubectl get pod app-with-agent -o wide
+# Generate 3 http request to main-app using ip address
+curl -s http://172.16.168.149 > /dev/null;
+# Generate nginx access log entries inside log-reader container.
+kubectl exec app-with-agent -c log-reader -- cat /shared-logs/access.log
+```
+# Output
+![](./task5op.png)
+#
+ 
