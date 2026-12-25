@@ -94,4 +94,4 @@ kubectl get pod api-worker -o wide
 # Configured resource metadata and capture scheduling/startup events.
 ```
 # Output
-![](./task6op.png)
+![](./task6.png)
