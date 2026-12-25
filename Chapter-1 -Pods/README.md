@@ -28,4 +28,5 @@ kubectl exec student-portal --printenv INSTITUTE_NAME
 # Execute command inside running pod
 kubectl exec student-portal --printenv | grep -E "INSTITUTE_NAME|COURSE_TRCK|BATCH_YEAR"
 ```
-
+# Output
+![](./task2op.png)
