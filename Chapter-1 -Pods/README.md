@@ -78,5 +78,20 @@ kubectl exec app-with-agent -c log-reader -- cat /shared-logs/access.log
 ```
 # Output
 ![](./task5op.png)
-#
- 
+
+# Task 6 – Resource Limits & Event Troubleshooting
+Create limited-pod.yaml for a Pod named api-worker using httpd:2.4-alpine with CPU requests 100m, memory requests 64Mi, 
+CPU limits 250m, and memory limits 128Mi. Verify the configured resource metadata and capture scheduling/startup events.
+# create limited-pod.yaml file.
+vi limited-pod.yaml
+[view limited-pod.yaml](./limited-pod.yaml) 
+# Command
+```
+# Create a pod using yaml file.
+kubectl apply -f limited-pod.yaml
+# Check Pod running status with ip and node details.
+kubectl get pod api-worker -o wide
+# Configured resource metadata and capture scheduling/startup events.
+```
+# Output
+![](./task6op.png)
