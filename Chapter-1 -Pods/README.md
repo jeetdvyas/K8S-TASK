@@ -108,5 +108,5 @@ pkill -f "kubectl port-forward"
 # Check active/Running pods
 kubectl get pods
 ```
-#Output
+# Output
 ![](task7op.png)
