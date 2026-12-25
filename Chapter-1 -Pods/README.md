@@ -44,3 +44,16 @@ curl http://localhost:9091
 ```
 # Output
 ![](./task3op.png)
+
+# Task 4 – Ephemeral Diagnostic Pod
+Launch a temporary busybox:1.36 Pod named net-check that sends an HTTP request to student-portal using its internal Pod IP, 
+prints the response, and automatically deletes itself upon completion.
+# Command
+```
+# A temporary interactive pod that delete itself automatically on exit [Ephemeral pod]
+kubectl run net-check --image=busybox:1.36 --rm -it --restart=Never -- wget -qO- http://172.16.168.144
+# verify the pod status
+kubectl get pods
+```
+# Output
+![](./task4op.png)
