@@ -95,3 +95,18 @@ kubectl get pod api-worker -o wide
 ```
 # Output
 ![](./task6.png)
+
+# Task 7 – Complete Environment Cleanup
+Delete cache-node, student-portal, app-with-agent, and api-worker, stop any active port-forwarding processes,
+and confirm zero Pods remain in the default namespace.
+# Command
+```
+# Delete cache-node, student-portal, app-with-agent, and api-worker.
+kubectl delete pod cache-node student-portal app-with-agent api-worker
+# Stop any active port-forwarding processes,
+pkill -f "kubectl port-forward"
+# Check active/Running pods
+kubectl get pods
+```
+#Output
+![](task7op.png)
