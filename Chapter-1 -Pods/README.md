@@ -12,3 +12,20 @@ kubectl get pod cache-node -o wide
 # Output
 ![Task 1 Output](./Task-1OP.png)
   
+# Task 2 - Declarative Web Pod with Environment variable
+Write a YAML manifest file named portal-pod.yaml to deploy a Pod named student-portal running nginx:1.27-alpine on container port 80 with three environment variables: INSTITUTE_NAME, COURSE_TRACK, and BATCH_YEAR.
+
+# First Create portal-pod.yaml file using vi editor
+vi portal-pod.yaml
+- [view portal-pod.yaml](./portal-pod.yaml)
+# Commands
+```bash
+# Create/ update the pod from the yaml file
+kubectl apply -f portal-pod.yaml
+# verify the pod status
+kubectl get pods
+kubectl exec student-portal --printenv INSTITUTE_NAME
+# Execute command inside running pod
+kubectl exec student-portal --printenv | grep -E "INSTITUTE_NAME|COURSE_TRCK|BATCH_YEAR"
+```
+
