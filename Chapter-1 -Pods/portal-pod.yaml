@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: student-portal
+spec:
+  containers:
+  - name: nginx
+    image: nginx:1.27-alpine
+    ports:
+    - containerPort: 80
+    env:
+    - name: INSTITUTE_NAME
+      value: "Devops Academy"
+    - name: COURSE_TRCK
+      value: "Kubernetes"
+    - name: BATCH_YEAR
+      value: "2026"
+      
