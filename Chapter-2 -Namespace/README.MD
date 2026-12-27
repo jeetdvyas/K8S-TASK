@@ -60,3 +60,23 @@ kubectl config view --minify | grep namespace
 ```
 # Output
 ![](./task3.png)
+
+# Task 4 – Cross-Namespace Service Discovery:
+Expose checkout-pod in ecommerce-prod internally on port 80 under the Service name checkout-svc. 
+From a temporary diagnostic container launched inside ecommerce-dev, query checkout-svc in ecommerce-prod using 
+its full Kubernetes DNS name and confirm it returns "Checkout Service - PRODUCTION". 
+(Short DNS name alone must fail—test both short name and FQDN to observe the difference!)
+# Commands
+```
+# Expose checkout-pod in ecommerce-prod internally o port 80 as chechkout-svc
+kubectl expose pod checkout-pod -n ecommerce-prod --name=checkout-svc --port=80 --target-port=80
+# A temporary dignostic container inside ecommerce-dev and test both DNS name.
+kubectl run net-check --rm -it --image=busybox:1.36 -n ecommerce-dev -- sh -c "
+echo '--- Short Name Test ---';
+wget -qO- --timeout=5 http://checkout-svc || echo 'Short name failed as expected';
+echo '--- FQDN Test ---';
+wget -qO- --timeout=5 http://checkout-svc.ecommerce-prod.svc.cluster.local
+"
+```
+# Output
+![](./task4.png)
