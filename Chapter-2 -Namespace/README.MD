@@ -16,6 +16,6 @@ kubectl apply -f namespace.yaml
 # All three namespace with labels
 kubectl get namespace --show-labels
 ```
-![](./namespace.yaml)
+[view namespace.yaml](./namespace.yaml)
 # Output
-![](.task1.png)
+![](./task1.png)
