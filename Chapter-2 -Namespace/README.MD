@@ -19,3 +19,26 @@ kubectl get namespace --show-labels
 [view namespace.yaml](./namespace.yaml)
 # Output
 ![](./task1.png)
+
+# Task 2 – Identical Workload Names Across Environments:
+Deploy a Pod named checkout-pod inside all three Namespaces 
+(ecommerce-dev, ecommerce-stage, and ecommerce-prod), each running nginx:1.27-alpine:
+• Customize the homepage of checkout-pod in ecommerce-dev to say "Checkout Service - DEV"
+• Customize the homepage of checkout-pod in ecommerce-stage to say "Checkout Service - STAGING"
+• Customize the homepage of checkout-pod in ecommerce-prod to say "Checkout Service - PRODUCTION"
+List all three checkout-pod instances together in a single command output showing their respective Namespaces and internal IPs.
+# Command
+```
+# Deploy a pod checkout-pod inside all namespace.
+kubectl run checkout-pod --image=nginx:1.27-alpine -n ecommerce-dev
+kubectl run checkout-pod --image=nginx:1.27-alpine -n ecommerce-stage
+kubectl run checkout-pod --image=nginx:1.27-alpine -n ecommerce-prod
+# Customize the homepage of pod in every namespace.
+kubectl exec -n ecommerce-dev checkout-pod -- sh -c 'echo "Checkout Service - DEV" > /usr/share/nginx/html/index.html'
+kubectl exec -n ecommerce-stage checkout-pod -- sh -c 'echo "Checkout Service - STAGING" > /usr/share/nginx/html/index.html'
+kubectl exec -n ecommerce-prod checkout-pod -- sh -c 'echo "Checkout Service - PRODUCTION" > /usr/share/nginx/html/index.html'
+# List all namespace details in single command.
+kubectl get pods -A -o wide | grep checkout-pod
+```
+# Output
+![](./task2.png)
