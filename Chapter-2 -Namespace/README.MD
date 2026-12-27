@@ -80,3 +80,19 @@ wget -qO- --timeout=5 http://checkout-svc.ecommerce-prod.svc.cluster.local
 ```
 # Output
 ![](./task4.png)
+
+# Task 5 – Enforcing Namespace Pod & Compute Quotas:
+Apply a ResourceQuota named stage-limits to the ecommerce-stage Namespace that restricts the total number of Pods to a maximum of 3, 
+total CPU requests to 500m, and total Memory requests to 512Mi. Inspect ecommerce-stage to show both the configured hard limits and 
+the current usage count.
+# Command
+```
+# Create a Resource-Quota yaml file name stage-limits.
+vi stage-limits.yaml
+# Apply yaml file to tun
+kubectl apply -f stage-limits.yaml
+# Display hard limits and current usage.
+kubectl describe quota stage-limits -n ecommerce-stage
+```
+# Output
+![](./task5.png)
