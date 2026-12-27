@@ -88,11 +88,12 @@ the current usage count.
 # Command
 ```
 # Create a Resource-Quota yaml file name stage-limits.
-vi stage-limits.yaml
+vi stage-quota.yaml
 # Apply yaml file to tun
 kubectl apply -f stage-limits.yaml
 # Display hard limits and current usage.
 kubectl describe quota stage-limits -n ecommerce-stage
 ```
+[stage-quota.yaml](./stage-quota.yaml)
 # Output
 ![](./task5.png)
