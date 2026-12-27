@@ -42,3 +42,21 @@ kubectl get pods -A -o wide | grep checkout-pod
 ```
 # Output
 ![](./task2.png)
+
+# Task 3 – Context Switching Workflow:
+Modify your current kubeconfig context so ecommerce-stage becomes your active default Namespace. 
+Run a Pod listing command without passing any namespace flag to prove only ecommerce-stage Pods are returned. Afterward, 
+switch your context back to default, and prove default is active again.
+# Command
+```
+# Switching active context default namespace to ecommerce-stage.
+kubectl config set-context --current --namespace=ecommerce-stage
+# Check pod
+kubectl get pods
+# Switching the context to default namespace back
+kubectl config set-context --current --namespace=default
+# Verify
+kubectl config view --minify | grep namespace
+```
+# Output
+![](./task3.png)
