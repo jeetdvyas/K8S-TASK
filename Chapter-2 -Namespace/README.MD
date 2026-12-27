@@ -97,3 +97,17 @@ kubectl describe quota stage-limits -n ecommerce-stage
 [stage-quota.yaml](./stage-quota.yaml)
 # Output
 ![](./task5.png)
+# Task 6 – Complete Environment Cleanup:
+Ensure your current kubeconfig context is set to default, delete ecommerce-dev, ecommerce-stage, and ecommerce-prod, 
+and verify that all Pods, Services, and Quotas inside those Namespaces have been completely removed.
+# Command
+```
+# All Context to default
+kubectl config set-context --current --namespace=default
+# Delete all namespace
+kubectl delete namespace ecommerce-dev ecommerce-dev ecommerce-prod
+# ALL Resources remove
+kubectl get all,resourcequota -A | grep ecommerce || echo "All ecommerce resources removed"
+```
+# Output
+![](./task6.png)
