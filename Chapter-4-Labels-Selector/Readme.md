@@ -61,3 +61,25 @@ kubectl get pods -n fintech-grid -l 'pci' --show-labels
 kubectl get pods -n fintech-grid -l 'env=prod,!pci' --show-labels
 ```
 ![](task2.png)
+# Task 3 – Live Label Remediation & Tagging:
+ During a security audit, `session-cache` passed compliance review: add `pci=compliant` to `session-cache` without restarting it.
+ Reassign `ledger-dev` so its `env` label changes from `dev` to `qa`.
+ Remove the `gpu` label completely from `fraud-prod`.
+ Add `team=fintech-sre` to every Pod in `fintech-grid` that has `pci=compliant` in a **single command**.
+```
+# Add pci=compliant to session-cache without restarting
+kubectl label pod session-cache -n fintech-grid pci=compliant
+
+# Reassign ledger-dev env label from dev to qa (--overwrite required)
+kubectl label pod ledger-dev -n fintech-grid env=qa --overwrite
+
+# Remove the gpu label completely from fraud-prod (trailing minus '-')
+kubectl label pod fraud-prod -n fintech-grid gpu-
+
+# Add team=fintech-sre to every Pod with pci=compliant in a single command
+kubectl label pods -n fintech-grid -l 'pci=compliant' team=fintech-sre
+
+# Display updated labels across all Pods
+kubectl get pods -n fintech-grid --show-labels
+```
+![](./task3.png)
