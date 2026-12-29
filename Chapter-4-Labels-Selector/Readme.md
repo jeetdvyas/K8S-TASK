@@ -36,3 +36,28 @@ kubectl get pods -n fintech-grid -L app,tier,env,pci
 ```
 # Output
 ![](./task1.png)
+# Task 2 – Precision Equality & Set-Based Queries:
+Write and execute **5 separate** `kubectl` query commands against `fintech-grid` to return:
+1. Only Pods that are in `prod` **and** belong to the `core` tier.
+2. All Pods whose `env` is either `dev` or `stage` (using a set-based selector).
+3. All `prod` Pods whose `tier` is neither `edge` nor `data`.
+4. Only Pods that carry the `pci` label key (regardless of value).
+5. Only Pods in `prod` that **do not** have the `pci` label key (identifying non-compliant production workloads).
+# Command
+```
+# Only Pods in prod AND core tier
+kubectl get pods -n fintech-grid -l 'env=prod,tier=core' --show-labels
+
+# All Pods whose env is either dev or stage (set-based selector)
+kubectl get pods -n fintech-grid -l 'env in (dev,stage)' --show-labels
+
+# All prod Pods whose tier is neither edge nor data
+kubectl get pods -n fintech-grid -l 'env=prod,tier notin (edge,data)' --show-labels
+
+# Only Pods that carry the pci label key (regardless of value)
+kubectl get pods -n fintech-grid -l 'pci' --show-labels
+
+# Only Pods in prod that do NOT have the pci label key
+kubectl get pods -n fintech-grid -l 'env=prod,!pci' --show-labels
+```
+![](task2.png)
