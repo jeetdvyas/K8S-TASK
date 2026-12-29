@@ -135,3 +135,21 @@ kubectl get pod "$POD_NAME" -n fintech-grid --show-labels -o wide
 ```
 # Output
 ![](./task5.png)
+# Task 6 – Targeted Bulk Deletion & Final Cleanup:
+First, delete **only Pods** in `fintech-grid` whose `env` is in `(qa, stage)` using a single selector-based delete command and confirm `prod` Pods were unaffected. Finally, delete the entire `fintech-grid` Namespace and verify your cluster is clean.
+# Command
+```
+# Delete only Pods whose env is in (qa, stage) using a single selector-based command
+kubectl delete pods -n fintech-grid -l 'env in (qa,stage)'
+
+# Confirm prod Pods are unaffected
+kubectl get pods -n fintech-grid -L env
+
+# Delete the entire fintech-grid Namespace
+kubectl delete namespace fintech-grid
+
+# Verify the cluster is clean
+kubectl get ns fintech-grid
+```
+# Output
+![](./task6.png)
