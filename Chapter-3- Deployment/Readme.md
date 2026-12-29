@@ -14,6 +14,6 @@ vi catalog-deploy.yaml
 kubectl apply -f catalog-deploy.yaml
 kubectl get deployments,pods -n retail-prod
 ```
-[](./catalog-deploy.yaml)
+[View catalog-deploy.yaml](./catalog-deploy.yaml)
 # Output
 ![](./task1.png)
