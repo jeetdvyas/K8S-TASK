@@ -100,3 +100,19 @@ kubectl get pods -n retail-prod -o wide
 ```
 # Command
 ![](./task5.png)
+
+# Task 6 – Complete Environment Cleanup:
+Delete the `catalog-api` Deployment and the `retail-prod` Namespace, remove any temporary local manifest files if desired (after saving them for submission),
+and confirm no resources from this assessment remain on the cluster.
+# Command
+```
+# Delete TEh catalog-api Deployment and name space retail-prod.
+kubectl delete deployment catalog-api -n retail-prod
+kubectl delete namespace retail-prod
+rm -f catalog-deploy.yaml
+
+# confirm no resource remain in cluster.
+kubectl get ns retial-prod
+```
+# Output
+![](task6.png)
