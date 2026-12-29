@@ -1,1 +1,38 @@
+# Task 1 – Multi-Tier Microservice Fleet Labeling:
+Create a dedicated Namespace named `fintech-grid` and launch **6 standalone Pods** inside it with the exact images and labels below:
+- `gateway-prod` (`nginx:1.27-alpine`) -> `app=gateway`, `tier=edge`, `env=prod`, `pci=compliant`
+- `gateway-stage` (`nginx:1.27-alpine`) -> `app=gateway`, `tier=edge`, `env=stage`
+- `ledger-prod` (`httpd:2.4-alpine`) -> `app=ledger`, `tier=core`, `env=prod`, `pci=compliant`
+- `ledger-dev` (`httpd:2.4-alpine`) -> `app=ledger`, `tier=core`, `env=dev`
+- `fraud-prod` (`httpd:2.4-alpine`) -> `app=fraud-engine`, `tier=core`, `env=prod`, `pci=compliant`, `gpu=enabled`
+- `session-cache` (`redis:7.2-alpine`) -> `app=cache`, `tier=data`, `env=prod`
+Display all 6 Pods in a table that shows dedicated columns for `APP`, `TIER`, `ENV`, and `PCI`.
+# Command
+```
+# Create the namespace
+kubectl create namespace fintech-grid
 
+# Launch all 6 standalone Pods with exact images and labels
+kubectl run gateway-prod -n fintech-grid --image=nginx:1.27-alpine \
+  --labels="app=gateway,tier=edge,env=prod,pci=compliant"
+
+kubectl run gateway-stage -n fintech-grid --image=nginx:1.27-alpine \
+  --labels="app=gateway,tier=edge,env=stage"
+
+kubectl run ledger-prod -n fintech-grid --image=httpd:2.4-alpine \
+  --labels="app=ledger,tier=core,env=prod,pci=compliant"
+
+kubectl run ledger-dev -n fintech-grid --image=httpd:2.4-alpine \
+  --labels="app=ledger,tier=core,env=dev"
+
+kubectl run fraud-prod -n fintech-grid --image=httpd:2.4-alpine \
+  --labels="app=fraud-engine,tier=core,env=prod,pci=compliant,gpu=enabled"
+
+kubectl run session-cache -n fintech-grid --image=redis:7.2-alpine \
+  --labels="app=cache,tier=data,env=prod"
+
+# Verify all 6 Pods with dedicated columns for APP, TIER, ENV, and PCI
+kubectl get pods -n fintech-grid -L app,tier,env,pci
+```
+# Output
+1[](./task1.png)
