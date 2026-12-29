@@ -17,3 +17,20 @@ kubectl get deployments,pods -n retail-prod
 [View catalog-deploy.yaml](./catalog-deploy.yaml)
 # Output
 ![](./task1.png)
+# Task 2 – Self-Healing Proof
+  Record the exact names and ages of all 4 Pods belonging to `catalog-api`. Delete two of those Pods simultaneously.
+  Immediately capture the Pod list to demonstrate that Kubernetes automatically spun up two new replacement Pods 
+  to restore the desired replica count of 4.
+# Command
+```
+# Get all 4 pods recode of exact names and ages.
+kubectl get pods -n retail-prod -o wide
+
+# Delete two pods simultaneously 
+ kubectl delete -n retail-prod pod catalog-api-67d6f59b7d-cg28z catalog-api-67d6f59b7d-dqbqq  
+
+# Immediately capture the pod list to show new replacement.
+kubectl get pods -n retail-prod
+```
+# Output
+![](./task2.png)
