@@ -54,4 +54,4 @@ kubectl scale deployment/catalog-api --replicas=3 -n retail-prod
 kubectl get pods -n retail-prod 
 ```
 # Output
-![](./task3)
+![](./task3.png)
