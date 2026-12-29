@@ -66,15 +66,37 @@ Perform two sequential rolling updates on `catalog-api` (recording clear change-
 ```
 # Upgrade to nginx:1.26-alpine , 
 kubectl set image deployment/catalog-api catalog-server=nginx:1.26-alpine -n retail-prod
+kubectl annotate deployment/catalog-api kubernets.io/change-cause="Upgrade catalog-server to nginx:1.26-alpine"  --overwrite -n retail-prod
 kubectl rollout status deployment/catalog-api -n retail-prod
 
 # Upgrade to nginx:1.27-alpine
 kubectl set image deployment/catalog-api catalog-server=nginx:1.27-alpine -n retail-prod
+kubectl annotate deployment/catalog-api kubernets.io/change-cause="Upgrade catalog-server to nginx:1.27-alpine"  --overwrite -n retail-prod
 kubectl rollout status deployment/catalog-api -n retail-prod
 
 # Display all history of revision and list all replicasets
 kubectl rollout history deployment/catalog-api -n retail-prod
-kubectl get rs 0n retail-prod -o wide
+kubectl get rs -n retail-prod -o wide
 ```
 # Output
 ![](task44.png)
+
+# Task 5 – Faulty Release Recovery & Specific Revision Rollback:
+Attempt to update `catalog-api` to an invalid image `nginx:1.99-nonexistent`. Observe and capture the Deployment/Pod status proving that existing healthy Pods continue serving traffic without full outage despite the failed new Pod(s). Then roll `catalog-api` directly back to **Revision 2** (`nginx:1.26-alpine`)—not Revision 3—and verify that all active Pods are running `nginx:1.26-alpine`.
+# Commands
+```
+# Attempt to update pod with invalid image of nginx.
+kubectl set image deployment/catalog-api catalog-server=nginx:1.99-nonexisting -n retail-prod
+kubectl annotate deployment/catalog-api kubernetes.io/change-cause="Faulty update" --overwrite -n retail-prod
+
+# Observe Deployment and pod status
+kubectl get deployment/catalog-api -n retail-prod
+kubectl get pods -n retail-prod
+
+# Rollback revison
+kubectl rollout undo deployment/catalog-api --to-revision=2 -n retail-prod
+kubectl rollout status deployment/catalog-api -n retail-prod
+kubectl get pods -n retail-prod -o wide
+```
+# Command
+![](./task5.png)
