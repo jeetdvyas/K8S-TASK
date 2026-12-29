@@ -60,12 +60,14 @@ kubectl get pods -n fintech-grid -l 'pci' --show-labels
 # Only Pods in prod that do NOT have the pci label key
 kubectl get pods -n fintech-grid -l 'env=prod,!pci' --show-labels
 ```
+# Output
 ![](task2.png)
 # Task 3 – Live Label Remediation & Tagging:
  During a security audit, `session-cache` passed compliance review: add `pci=compliant` to `session-cache` without restarting it.
  Reassign `ledger-dev` so its `env` label changes from `dev` to `qa`.
  Remove the `gpu` label completely from `fraud-prod`.
  Add `team=fintech-sre` to every Pod in `fintech-grid` that has `pci=compliant` in a **single command**.
+# Command
 ```
 # Add pci=compliant to session-cache without restarting
 kubectl label pod session-cache -n fintech-grid pci=compliant
@@ -82,6 +84,7 @@ kubectl label pods -n fintech-grid -l 'pci=compliant' team=fintech-sre
 # Display updated labels across all Pods
 kubectl get pods -n fintech-grid --show-labels
 ```
+# Output
 ![](./task3.png)
 # Task 4 – Deployment with `matchExpressions` & Canary Traffic Routing:
 Inside `fintech-grid`, create:
@@ -89,6 +92,7 @@ Inside `fintech-grid`, create:
 - A Deployment named `payment-canary` (1 replica, `httpd:2.4-alpine`) whose Pods carry labels `service=payment`, `track=canary`, `env=prod` (custom homepage: `"Payment v2 Canary"`).
 - A single ClusterIP Service named `payment-svc` on port `80` whose selector routes traffic to **both** `payment-v1` and `payment-canary` simultaneously (3 total endpoints).
 Verify the Service has all 3 Pod IPs registered as endpoints and send multiple HTTP requests from a test client Pod inside `fintech-grid` to demonstrate responses arriving from both Stable and Canary Pods.
+# Command
 ```
 #Firtsly create yaml file
 kubectl apply -f payment-stack.yaml
@@ -106,3 +110,28 @@ kubectl run test-client -n fintech-grid --rm -it --restart=Never --image=busybox
 [view payment-stack.yaml](./payment-stack.yaml)
 # Output
 ![](./task4.png)
+
+# Task 5 – Pod Quarantine Simulation:
+Select **one running Pod** from `payment-v1` and remove it from `payment-svc` load balancing and from `payment-v1` management **without deleting or stopping that Pod**, while labeling it `debug=isolated`. Prove that:
+`payment-v1` automatically spun up a replacement Pod so `payment-svc` still has `3` healthy endpoints.
+Your isolated Pod is still `Running` with `debug=isolated` and is **not** listed in `payment-svc` endpoints.
+# Command
+```
+# Pick one running Pod from payment-v1
+POD_NAME=$(kubectl get pods -n fintech-grid -l 'service=payment,track=stable' -o jsonpath='{.items[0].metadata.name}')
+echo "Isolating pod: $POD_NAME"
+
+# Remove it from payment-svc (remove service/track labels) and add debug=isolated
+kubectl label pod "$POD_NAME" -n fintech-grid service- track- debug=isolated
+
+# Verify payment-v1 spun up a replacement Pod (3 total running Pods matching service=payment)
+kubectl get pods -n fintech-grid -l 'service=payment' -o wide
+
+# Verify payment-svc still has 3 healthy endpoints (isolated Pod IP is excluded)
+kubectl get endpoints payment-svc -n fintech-grid
+
+# Verify isolated Pod is still Running with debug=isolated
+kubectl get pod "$POD_NAME" -n fintech-grid --show-labels -o wide
+```
+# Output
+![](./task5.png)
