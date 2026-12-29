@@ -1,0 +1,78 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payment-v1
+  namespace: fintech-grid
+spec:
+  replicas: 2
+  selector:
+    matchExpressions:
+      - key: service
+        operator: In
+        values: ["payment"]
+      - key: track
+        operator: In
+        values: ["stable"]
+  template:
+    metadata:
+      labels:
+        service: payment
+        track: stable
+        env: prod
+    spec:
+      containers:
+        - name: httpd
+          image: httpd:2.4-alpine
+          ports:
+            - containerPort: 80
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              echo "<h1>Payment v1 Stable</h1>" > /usr/local/apache2/htdocs/index.html
+              exec httpd-foreground
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payment-canary
+  namespace: fintech-grid
+spec:
+  replicas: 1
+  selector:
+    matchExpressions:
+      - key: service
+        operator: In
+        values: ["payment"]
+      - key: track
+        operator: In
+        values: ["canary"]
+  template:
+    metadata:
+      labels:
+        service: payment
+        track: canary
+        env: prod
+    spec:
+      containers:
+        - name: httpd
+          image: httpd:2.4-alpine
+          ports:
+            - containerPort: 80
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              echo "<h1>Payment v2 Canary</h1>" > /usr/local/apache2/htdocs/index.html
+              exec httpd-foreground
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: payment-svc
+  namespace: fintech-grid
+spec:
+  type: ClusterIP
+  selector:
+    service: payment
+  ports:
+    - port: 80
+      targetPort: 80
