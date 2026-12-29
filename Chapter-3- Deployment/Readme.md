@@ -34,3 +34,24 @@ kubectl get pods -n retail-prod
 ```
 # Output
 ![](./task2.png)
+
+# Task 3 – Traffic Spike Horizontal Scaling
+ Scale `catalog-api` up from 4 replicas to 7 replicas to handle a simulated flash-sale traffic spike. 
+ Verify all 7 Pods are scheduled and running, then scale the Deployment back down to 3 replicas after the spike ends.
+# Command
+```
+# Scale-up pod to 7 
+kubectl scale deployment/catalog-api --replicas=7 -n retail-prod
+
+# Check Pod number increase from 4 to 7 (-w = Watch)
+kubectl get pods -n retail-prod -w
+kubectl get pods -n retail-prod 
+
+# Scale Down replicas to 3
+kubectl scale deployment/catalog-api --replicas=3 -n retail-prod
+
+# Check Pod number increase from 4 to 7 (-w = Watch)
+kubectl get pods -n retail-prod 
+```
+# Output
+![](./task3)
