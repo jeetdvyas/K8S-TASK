@@ -35,4 +35,4 @@ kubectl run session-cache -n fintech-grid --image=redis:7.2-alpine \
 kubectl get pods -n fintech-grid -L app,tier,env,pci
 ```
 # Output
-1[](./task1.png)
+![](./task1.png)
