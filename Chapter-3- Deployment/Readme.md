@@ -55,3 +55,26 @@ kubectl get pods -n retail-prod
 ```
 # Output
 ![](./task3.png)
+# Task 4 – Multi-Stage Rolling Upgrade with Change Annotations
+Perform two sequential rolling updates on `catalog-api` (recording clear change-cause descriptions for each revision):
+   Revision 2: Upgrade `catalog-server` image to `nginx:1.26-alpine` and wait until rollout finishes completely.
+   Revision 3: Upgrade `catalog-server` image to `nginx:1.27-alpine` and wait until rollout finishes completely.
+
+   Display the rollout history showing all 3 revisions along with their recorded change descriptions, and list all ReplicaSets in `
+   retail-prod` showing which ReplicaSet currently owns the 3 active Pods.
+   # Command
+```
+# Upgrade to nginx:1.26-alpine , 
+kubectl set image deployment/catalog-api catalog-server=nginx:1.26-alpine -n retail-prod
+kubectl rollout status deployment/catalog-api -n retail-prod
+
+# Upgrade to nginx:1.27-alpine
+kubectl set image deployment/catalog-api catalog-server=nginx:1.27-alpine -n retail-prod
+kubectl rollout status deployment/catalog-api -n retail-prod
+
+# Display all history of revision and list all replicasets
+kubectl rollout history deployment/catalog-api -n retail-prod
+kubectl get rs 0n retail-prod -o wide
+```
+# Output
+![](task44.png)
