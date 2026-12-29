@@ -83,3 +83,26 @@ kubectl label pods -n fintech-grid -l 'pci=compliant' team=fintech-sre
 kubectl get pods -n fintech-grid --show-labels
 ```
 ![](./task3.png)
+# Task 4 – Deployment with `matchExpressions` & Canary Traffic Routing:
+Inside `fintech-grid`, create:
+- A Deployment named `payment-v1` (2 replicas, `httpd:2.4-alpine`) whose Pods carry labels `service=payment`, `track=stable`, `env=prod` (custom homepage: `"Payment v1 Stable"`).
+- A Deployment named `payment-canary` (1 replica, `httpd:2.4-alpine`) whose Pods carry labels `service=payment`, `track=canary`, `env=prod` (custom homepage: `"Payment v2 Canary"`).
+- A single ClusterIP Service named `payment-svc` on port `80` whose selector routes traffic to **both** `payment-v1` and `payment-canary` simultaneously (3 total endpoints).
+Verify the Service has all 3 Pod IPs registered as endpoints and send multiple HTTP requests from a test client Pod inside `fintech-grid` to demonstrate responses arriving from both Stable and Canary Pods.
+```
+#Firtsly create yaml file
+kubectl apply -f payment-stack.yaml
+# Wait for deployments to be ready
+kubectl rollout status deployment/payment-v1 -n fintech-grid
+kubectl rollout status deployment/payment-canary -n fintech-grid
+
+# Verify payment-svc has 3 Pod IP endpoints
+kubectl get endpoints payment-svc -n fintech-grid
+
+# Send multiple HTTP requests from a temporary client Pod
+kubectl run test-client -n fintech-grid --rm -it --restart=Never --image=busybox:1.36 -- \
+  sh -c 'for i in $(seq 1 10); do wget -qO- http://payment-svc; done'
+```
+[view payment-stack.yaml](./payment-stack.yaml)
+# Output
+![](./task4.png)
